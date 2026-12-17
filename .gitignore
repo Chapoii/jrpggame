@@ -1,0 +1,9 @@
+# Local exports and test captures
+/*.mp4
+/tests/*.png
+node_modules/
+__pycache__/
+.env
+.env.*
+Thumbs.db
+.DS_Store
