@@ -140,4 +140,4 @@ if (require.main === module)
     console.error(e);
     process.exitCode = 1;
   });
-module.exports = { chromium, game, root, out };
+module.exports = { chromium, game, root, out, titleLogo };

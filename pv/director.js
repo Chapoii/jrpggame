@@ -1,7 +1,7 @@
 // Offline edit decision list. The game page provides the field renderer and canvas sprites.
-async function prepareTrailer(assets) {
+async function prepareTrailer(assets, cover43 = false) {
   const W = 1920,
-    H = 1080,
+    H = cover43 ? 1440 : 1080,
     FPS = 30,
     film = sheet(W, H),
     d = film.getContext("2d", { alpha: false });
@@ -528,6 +528,27 @@ async function prepareTrailer(assets) {
     }
     paint(ivory, 0.33 * Math.max(0, 1 - (t - 24) / 0.15));
     if (t > 35.35) paint("#fff9de", smooth((t - 35.35) / 0.52));
+  }
+  if (cover43) {
+    // Anchor the title art on the right so both heroes stay in frame.
+    const width = (A.title.naturalWidth * H) / A.title.naturalHeight;
+    d.drawImage(A.title, W - width, 0, width, H);
+    shade("#020821ce", 50, 1010, true);
+    d.save();
+    d.translate(480, 841);
+    d.scale(1, 0.55);
+    const veil = d.createRadialGradient(0, 0, 120, 0, 0, 618);
+    veil.addColorStop(0, "#020c28ab");
+    veil.addColorStop(1, "#020c2800");
+    d.fillStyle = veil;
+    d.fillRect(-620, -620, 1240, 1240);
+    d.restore();
+    motes(3.5, 94, 0.63);
+    d.drawImage(A.logo, 18, 107, 781.2, 420);
+    rule(409, 730, 248);
+    type("像素冒险  ·  回合制战斗  ·  三种结局", 409, 844, 33, 1, ivory, 2, "SimSun");
+    type("即 刻 启 程", 411, 1002, 48, 1, amber, 7, "SimSun");
+    return film.toDataURL("image/jpeg", 0.96).split(",")[1];
   }
   async function frame(f, jpeg) {
     const t = f / FPS;
